@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige Event Planners Ltd</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --white: #F9F5EE;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+  .logo span { font-weight: 300; color: var(--white); }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    text-decoration: none; color: var(--white);
+    font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+    opacity: 0.8; transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 10px 24px !important;
+    opacity: 1 !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 30%, rgba(201,168,76,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+    animation: fadeUp 1.2s ease both;
+  }
+  .hero-eyebrow {
+    font-size: 0.68rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 12px;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 0.85rem; letter-spacing: 1.5px; color: var(--gray);
+    margin-bottom: 52px; max-width: 480px; margin-left: auto; margin-right: auto;
+    line-height: 1.8;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 16px 40px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    padding: 16px 40px; border: 1px solid rgba(255,255,255,0.3); cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: fadeUp 1s 1.2s ease both;
+  }
+  .hero-scroll span { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ---- STATS ---- */
+  .stats {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 40px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gray); margin-top: 8px;
+  }
+
+  /* ---- SECTION BASE ---- */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--white); margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc {
+    color: var(--gray); font-size: 0.85rem;
+    line-height: 1.9; max-width: 540px;
+  }
+
+  /* ---- SERVICES ---- */
+  .services { background: var(--dark); }
+  .services-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .services-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: end; margin-bottom: 80px;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .service-card {
+    background: var(--dark2);
+    padding: 48px 36px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover { background: #1e1e1e; border-bottom-color: var(--gold); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    font-size: 2rem; margin-bottom: 24px;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 0.78rem; color: var(--gray); line-height: 1.8;
+  }
+
+  /* ---- PORTFOLIO ---- */
+  .portfolio { background: var(--black); }
+  .portfolio-inner { max-width: 1200px; margin: 0 auto; }
+  .portfolio-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+  }
+  .port-item {
+    position: relative; overflow: hidden; cursor: pointer;
+    background: var(--dark2);
+  }
+  .port-item:nth-child(1) { grid-column: span 7; }
+  .port-item:nth-child(2) { grid-column: span 5; }
+  .port-item:nth-child(3) { grid-column: span 4; }
+  .port-item:nth-child(4) { grid-column: span 4; }
+  .port-item:nth-child(5) { grid-column: span 4; }
+
+  .port-img {
+    width: 100%; aspect-ratio: unset;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    min-height: 280px;
+    background: var(--dark2);
+    position: relative;
+  }
+  .port-item:nth-child(1) .port-img { min-height: 380px; background: linear-gradient(135deg, #1a1208 0%, #2a1f0a 100%); }
+  .port-item:nth-child(2) .port-img { min-height: 380px; background: linear-gradient(135deg, #0d1a12 0%, #0a2016 100%); }
+  .port-item:nth-child(3) .port-img,
+  .port-item:nth-child(4) .port-img,
+  .port-item:nth-child(5) .port-img { min-height: 240px; }
+  .port-item:nth-child(3) .port-img { background: linear-gradient(135deg, #1a0d12 0%, #20081a 100%); }
+  .port-item:nth-child(4) .port-img { background: linear-gradient(135deg, #0d0d1a 0%, #0a0a20 100%); }
+  .port-item:nth-child(5) .port-img { background: linear-gradient(135deg, #1a1208 0%, #201608 100%); }
+
+  .port-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 28px;
+  }
+  .port-item:hover .port-overlay { opacity: 1; }
+  .port-tag {
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .port-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--white);
+  }
+
+  /* Also show info by default for smaller screens */
+  .port-info {
+    padding: 20px 24px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .port-info-tag {
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .port-info-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--white);
+  }
+
+  /* ---- TESTIMONIALS ---- */
+  .testimonials {
+    background: var(--dark);
+    text-align: center;
+  }
+  .testimonials-inner { max-width: 800px; margin: 0 auto; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+  .testi-card {
+    background: var(--dark2);
+    padding: 36px 28px;
+    border: 1px solid rgba(201,168,76,0.1);
+    text-align: left;
+    position: relative;
+  }
+  .testi-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute; top: 10px; left: 20px;
+    line-height: 1;
+  }
+  .testi-text {
+    font-size: 0.82rem; color: var(--gray);
+    line-height: 1.9; margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testi-name {
+    font-size: 0.72rem; letter-spacing: 1.5px;
+    color: var(--white); text-transform: uppercase;
+  }
+  .testi-role { font-size: 0.65rem; color: var(--gold); margin-top: 2px; }
+  .stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 16px; }
+
+  /* ---- BOOKING ---- */
+  .booking {
+    background: var(--black);
+    position: relative;
+  }
+  .booking::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+  }
+  .booking-inner {
+    max-width: 900px; margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+  .booking-header { text-align: center; margin-bottom: 60px; }
+  .booking-form {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 60px;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .form-full { grid-column: span 2; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label {
+    font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 14px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem; font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-select { cursor: pointer; }
+  .form-select option { background: var(--dark); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-divider {
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+    margin: 36px 0;
+  }
+  .form-submit {
+    width: 100%;
+    background: var(--gold); color: var(--black);
+    padding: 18px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .form-note {
+    text-align: center; margin-top: 20px;
+    font-size: 0.7rem; color: var(--gray);
+  }
+
+  /* Booking success */
+  .booking-success {
+    display: none;
+    text-align: center; padding: 80px 40px;
+  }
+  .success-icon { font-size: 4rem; margin-bottom: 24px; }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; color: var(--gold); margin-bottom: 16px;
+  }
+  .success-msg { color: var(--gray); font-size: 0.85rem; line-height: 1.8; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 60px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+  }
+  .footer-brand .logo { font-size: 1.3rem; margin-bottom: 16px; display: block; }
+  .footer-brand p {
+    font-size: 0.78rem; color: var(--gray); line-height: 1.8;
+    max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block; text-decoration: none;
+    color: var(--gray); font-size: 0.78rem;
+    margin-bottom: 10px; transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    background: var(--black);
+    padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-bottom p { font-size: 0.68rem; color: var(--gray); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .stats { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+    .services-header { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .port-item { grid-column: span 1 !important; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .booking-form { padding: 32px 24px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-full { grid-column: span 1; }
+    footer { grid-template-columns: 1fr; gap: 40px; padding: 40px 24px; }
+    .footer-bottom { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .portfolio-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Prestige<span> Event Planners</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Our Work</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#booking" class="nav-cta">Book Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Nairobi's Premier Event Architects</p>
+    <h1 class="hero-title">We Don't Plan<br>Events. We<br>Craft <em>Moments.</em></h1>
+    <p class="hero-subtitle">From intimate gatherings to grand galas — every detail curated, every moment unforgettable.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Book a Consultation</a>
+      <a href="#portfolio" class="btn-ghost">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div>
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Events Executed</div>
+  </div>
+  <div>
+    <div class="stat-num">12</div>
+    <div class="stat-label">Years of Excellence</div>
+  </div>
+  <div>
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Client Satisfaction</div>
+  </div>
+  <div>
+    <div class="stat-num">40+</div>
+    <div class="stat-label">Trusted Vendors</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div>
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Every Event.<br><em>Flawlessly</em> Done.</h2>
+      </div>
+      <p class="section-desc">Whether it's a corporate summit or a black-tie wedding, we bring obsessive attention to detail and seamless execution — so you experience the moment, not the logistics.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">💍</div>
+        <h3 class="service-name">Weddings & Ceremonies</h3>
+        <p class="service-desc">From the proposal to the last dance. We architect love stories into living memories — every bloom, every light, every vow perfectly placed.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3 class="service-name">Corporate Events</h3>
+        <p class="service-desc">Conferences, product launches, team retreats and AGMs. We handle the scale so your brand shows up sharp and your team stays focused.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎉</div>
+        <h3 class="service-name">Galas & Fundraisers</h3>
+        <p class="service-desc">High-profile evenings demand high-calibre execution. We design atmospheres that inspire giving, build connections, and leave lasting impressions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎂</div>
+        <h3 class="service-name">Private Celebrations</h3>
+        <p class="service-desc">Milestone birthdays, anniversaries, baby showers — your most personal moments deserve world-class production and intimate attention.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <h3 class="service-name">Graduation & Academic</h3>
+        <p class="service-desc">Ceremonies that honour achievement with the gravitas it deserves — from venue to décor to the final handshake.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌍</div>
+        <h3 class="service-name">Destination Events</h3>
+        <p class="service-desc">We travel where you dream. Coordinating logistics across borders so every destination event feels effortless and extraordinary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-header">
+      <div>
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title">Moments We've<br><em>Brought to Life</em></h2>
+      </div>
+      <p class="section-desc" style="max-width:320px;">A glimpse into events we've had the honour of creating.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="port-item">
+        <div class="port-img">🥂</div>
+        <div class="port-info">
+          <div class="port-info-tag">Wedding · 2024</div>
+          <div class="port-info-title">The Wanjiku–Omondi Affair — Serena Hotel</div>
+        </div>
+        <div class="port-overlay">
+          <div class="port-tag">Wedding · 2024</div>
+          <div class="port-title">The Wanjiku–Omondi Affair</div>
+        </div>
+      </div>
+      <div class="port-item">
+        <div class="port-img">🏆</div>
+        <div class="port-info">
+          <div class="port-info-tag">Corporate · 2024</div>
+          <div class="port-info-title">Safaricom Annual Leadership Summit</div>
+        </div>
+        <div class="port-overlay">
+          <div class="port-tag">Corporate · 2024</div>
+          <div class="port-title">Safaricom Leadership Summit</div>
+        </div>
+      </div>
+      <div class="port-item">
+        <div class="port-img">🌹</div>
+        <div class="port-info">
+          <div class="port-info-tag">Gala · 2023</div>
+          <div class="port-info-title">Red Cross Charity Black-Tie Gala</div>
+        </div>
+        <div class="port-overlay">
+          <div class="port-tag">Gala · 2023</div>
+          <div class="port-title">Red Cross Charity Gala</div>
+        </div>
+      </div>
+      <div class="port-item">
+        <div class="port-img">🎊</div>
+        <div class="port-info">
+          <div class="port-info-tag">Private · 2023</div>
+          <div class="port-info-title">Garden Birthday Soirée · Karen</div>
+        </div>
+        <div class="port-overlay">
+          <div class="port-tag">Private · 2023</div>
+          <div class="port-title">Garden Soirée · Karen</div>
+        </div>
+      </div>
+      <div class="port-item">
+        <div class="port-img">🚀</div>
+        <div class="port-info">
+          <div class="port-info-tag">Launch · 2024</div>
+          <div class="port-info-title">Equity Bank Product Launch — KICC</div>
+        </div>
+        <div class="port-overlay">
+          <div class="port-tag">Launch · 2024</div>
+          <div class="port-title">Equity Bank Product Launch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <p class="section-label">Client Stories</p>
+    <h2 class="section-title">What Our Clients <em>Say</em></h2>
+    <div class="testi-grid" style="max-width:1100px; margin: 60px auto 0;">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Prestige didn't just plan our wedding — they read our souls. Every detail was us. We cried happy tears all evening.</p>
+        <div class="testi-name">Amina & David K.</div>
+        <div class="testi-role">Wedding Clients, 2024</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Our annual summit ran like clockwork. 600 guests, zero hiccups. The team is professional, calm under pressure, and genuinely exceptional.</p>
+        <div class="testi-name">Grace Muthoni</div>
+        <div class="testi-role">Head of Events, Safaricom</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">I handed them a vague dream and received a masterpiece. My 50th birthday felt like something from a film. Worth every shilling.</p>
+        <div class="testi-name">Dr. James Otieno</div>
+        <div class="testi-role">Private Client, 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="booking-header">
+      <p class="section-label">Get Started</p>
+      <h2 class="section-title">Let's Plan Your<br><em>Perfect Event</em></h2>
+      <p class="section-desc" style="margin: 0 auto; text-align:center;">Fill in the details below and our team will reach out within 24 hours to begin crafting your experience.</p>
+    </div>
+    <div class="booking-form" id="bookingForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="e.g. Amina" id="fname">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="e.g. Kariuki" id="lname">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="your@email.com" id="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" type="tel" placeholder="+254 700 000 000" id="phone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Event Type</label>
+          <select class="form-select" id="eventType">
+            <option value="">Select event type</option>
+            <option>Wedding & Ceremony</option>
+            <option>Corporate Event</option>
+            <option>Gala / Fundraiser</option>
+            <option>Private Celebration</option>
+            <option>Graduation / Academic</option>
+            <option>Destination Event</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expected Date</label>
+          <input class="form-input" type="date" id="eventDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expected Guests</label>
+          <select class="form-select" id="guests">
+            <option value="">Select guest count</option>
+            <option>Under 50</option>
+            <option>50 – 150</option>
+            <option>150 – 300</option>
+            <option>300 – 600</option>
+            <option>600+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Budget Range (KES)</label>
+          <select class="form-select" id="budget">
+            <option value="">Select budget</option>
+            <option>Under 200,000</option>
+            <option>200,000 – 500,000</option>
+            <option>500,000 – 1,000,000</option>
+            <option>1,000,000 – 3,000,000</option>
+            <option>3,000,000+</option>
+          </select>
+        </div>
+        <div class="form-group form-full">
+          <label class="form-label">Tell Us About Your Vision</label>
+          <textarea class="form-textarea" placeholder="Share your dream event — theme, venue ideas, special requests, anything that inspires you..." id="vision"></textarea>
+        </div>
+      </div>
+      <div class="form-divider"></div>
+      <button class="form-submit" onclick="submitBooking()">Request a Consultation →</button>
+      <p class="form-note">✦ No commitment required &nbsp;·&nbsp; Response within 24 hours &nbsp;·&nbsp; Completely confidential</p>
+    </div>
+    <div class="booking-success" id="bookingSuccess">
+      <div class="success-icon">✦</div>
+      <h3 class="success-title">Consultation Requested</h3>
+      <p class="success-msg">Thank you for reaching out to Prestige Event Planners.<br>Our team will contact you within 24 hours to begin crafting your experience.<br><br><em style="color:var(--gold)">— The Prestige Team</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="logo">Prestige<span> Event Planners</span></span>
+    <p>Crafting extraordinary moments for discerning clients across East Africa and beyond. Excellence is not a standard — it's our baseline.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Services</h4>
+    <a href="#services">Weddings</a>
+    <a href="#services">Corporate Events</a>
+    <a href="#services">Galas & Fundraisers</a>
+    <a href="#services">Private Celebrations</a>
+    <a href="#services">Destination Events</a>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <a href="#">About Us</a>
+    <a href="#portfolio">Our Work</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#booking">Contact</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <a href="#">Nairobi, Kenya</a>
+    <a href="tel:+254700000000">+254 700 000 000</a>
+    <a href="mailto:hello@prestigeevents.co.ke">hello@prestigeevents.co.ke</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Prestige Event Planners Ltd. All rights reserved.</p>
+  <p>Nairobi, Kenya &nbsp;·&nbsp; Est. 2013</p>
+</div>
+
+<script>
+  function submitBooking() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const eventType = document.getElementById('eventType').value;
+
+    if (!fname || !email || !eventType) {
+      alert('Please fill in at least your name, email, and event type to proceed.');
+      return;
+    }
+
+    document.getElementById('bookingForm').style.display = 'none';
+    const success = document.getElementById('bookingSuccess');
+    success.style.display = 'block';
+    success.style.animation = 'fadeUp 0.8s ease both';
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp 0.8s ease both';
+        e.target.style.opacity = '1';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .port-item, .testi-card, .stat-num').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
